@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Chelsea ❤️</title>
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffd1e8,#ffc3e6);
+    text-align:center;
+    color:black;
+    overflow:hidden;
+}
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    transition:opacity 1s;
+}
+.hidden{opacity:0; pointer-events:none;}
+h1{max-width:700px;}
+button{
+    padding:12px 30px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+.yes{background:#ff4f9a;color:white;}
+.no{background:gray;color:white;}
+textarea{
+    width:300px;
+    height:80px;
+    border-radius:10px;
+    padding:10px;
+    margin-top:10px;
+}
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 4s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-800px);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="slide" id="slide1">
+    <h1>Chelsea... ❤️</h1>
+</div>
+
+<div class="slide hidden" id="slide2">
+    <h1>Aku belum bisa melupakanmu.  
+    Setiap nada lagu ini selalu mengingatkanku padamu.</h1>
+</div>
+
+<div class="slide hidden" id="slide3">
+    <h1>Aku sadar aku pernah salah.  
+    Tapi aku ingin memperbaikinya.  
+    Bukan hanya untuk kembali…  
+    tapi untuk menjadi lebih baik untukmu.</h1>
+</div>
+
+<div class="slide hidden" id="slide4">
+    <h1>Maukah kamu mencoba lagi denganku?</h1>
+
+    <iframe width="360" height="215"
+    src="https://www.youtube.com/embed/dBFp0Ext0y8?autoplay=1"
+    allow="autoplay"
+    allowfullscreen></iframe>
+
+    <div>
+        <button class="yes" onclick="accept()">Mau ❤️</button>
+        <button class="no" onclick="showReason()">Tidak Mau 💔</button>
+    </div>
+
+    <div id="reasonBox" style="display:none;">
+        <p>Tolong beri tahu aku alasannya…</p>
+        <textarea id="reasonInput" placeholder="Tulis alasanmu di sini..."></textarea><br>
+        <button onclick="respond()">Kirim</button>
+        <h3 id="autoResponse"></h3>
+    </div>
+</div>
+
+<script>
+let current=1;
+
+function nextSlide(){
+    if(current<4){
+        document.getElementById("slide"+current).classList.add("hidden");
+        current++;
+        document.getElementById("slide"+current).classList.remove("hidden");
+    }
+}
+
+setInterval(nextSlide,4000);
+
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top="100%";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+},400);
+
+function accept(){
+    window.location.href="https://wa.me/62822167238816?text=Aku%20mau%20balikan%20❤️";
+}
+
+function showReason(){
+    document.getElementById("reasonBox").style.display="block";
+}
+
+function respond(){
+    let reason=document.getElementById("reasonInput").value;
+    let response="Aku mengerti alasanmu. Aku tidak sempurna. Tapi aku bersedia belajar, berubah, dan memperjuangkan kita dengan cara yang lebih dewasa. Aku tidak ingin memaksamu, tapi hatiku tetap memilihmu. ❤️";
+
+    if(reason.toLowerCase().includes("takut")){
+        response="Aku tahu kamu takut terluka lagi. Dan aku pun takut kehilanganmu lagi. Tapi kali ini aku ingin membangun hubungan yang lebih sehat dan dewasa. ❤️";
+    }
+
+    if(reason.toLowerCase().includes("sakit")){
+        response="Aku tahu aku pernah menyakitimu. Dan itu penyesalan terbesar yang aku punya. Aku ingin memperbaikinya, bukan dengan janji kosong, tapi dengan tindakan nyata. ❤️";
+    }
+
+    document.getElementById("autoResponse").innerText=response;
+}
+</script>
+
+</body>
+</html>
+
